@@ -53,18 +53,17 @@ void loop() {
   Ay = (a.acceleration.y - Ay_offset) / 9.81;
   Az = (a.acceleration.z - Az_offset) / 9.81;
 
-  // gyro in deg/s
   Gx = (g.gyro.x - Gx_offset) * 180.0 / PI;
   Gy = (g.gyro.y - Gy_offset) * 180.0 / PI;
   Gz = (g.gyro.z - Gz_offset) * 180.0 / PI;
 
-  Serial.print("Ax: "); Serial.print(Ax);
-  Serial.print(" g  Ay: "); Serial.print(Ay);
-  Serial.print(" g  Az: "); Serial.print(Az);
-  Serial.print(" g  | Gx: "); Serial.print(Gx);
-  Serial.print(" dps  Gy: "); Serial.print(Gy);
-  Serial.print(" dps  Gz: "); Serial.print(Gz);
-  Serial.println(" dps");
+Serial.print(millis()); Serial.print(",");
+  Serial.print(Ax); Serial.print(",");
+  Serial.print(Ay); Serial.print(",");
+  Serial.print(Az); Serial.print(",");
+  Serial.print(Gx); Serial.print(",");
+  Serial.print(Gy); Serial.print(",");
+  Serial.println(Gz);
 
   delay(500);
 }
