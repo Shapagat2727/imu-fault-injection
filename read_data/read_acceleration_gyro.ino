@@ -5,6 +5,9 @@
 float Ax, Ay, Az;
 float Gx, Gy, Gz;
 float roll, pitch;
+float roll_filtered, pitch_filtered;
+const float alpha = 0.1; // low-pass filter coefficient (0..1)
+bool filter_initialized = true;
 
 Adafruit_MPU6050 mpu;
 float Ax_offset = 0, Ay_offset = 0, Az_offset = 0;
@@ -62,6 +65,15 @@ void loop() {
   roll = atan2(Ay, Az) * 180.0 / PI;
   pitch = atan2(-Ax, sqrt(Ay * Ay + Az * Az)) * 180.0 / PI;
 
+  if (!filter_initialized) {
+    roll_filtered = roll;
+    pitch_filtered = pitch;
+    filter_initialized = true;
+  } else {
+    roll_filtered = alpha * roll + (1.0 - alpha) * roll_filtered;
+    pitch_filtered = alpha * pitch + (1.0 - alpha) * pitch_filtered;
+  }
+
   Serial.print(millis()); Serial.print(",");
   Serial.print(Ax); Serial.print(",");
   Serial.print(Ay); Serial.print(",");
@@ -69,8 +81,8 @@ void loop() {
   Serial.print(Gx); Serial.print(",");
   Serial.print(Gy); Serial.print(",");
   Serial.print(Gz); Serial.print(",");
-  Serial.print(roll); Serial.print(",");
-  Serial.println(pitch);
+  Serial.print(roll_filtered); Serial.print(",");
+  Serial.println(pitch_filtered);
 
   delay(500);
 }
