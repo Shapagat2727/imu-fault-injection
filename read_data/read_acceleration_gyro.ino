@@ -4,6 +4,7 @@
 
 float Ax, Ay, Az;
 float Gx, Gy, Gz;
+float roll, pitch;
 
 Adafruit_MPU6050 mpu;
 float Ax_offset = 0, Ay_offset = 0, Az_offset = 0;
@@ -43,6 +44,7 @@ void setup() {
   Gz_offset = sumGz / samples;
 
   Serial.println("Calibration done.");
+  Serial.println("time_ms,Ax,Ay,Az,Gx,Gy,Gz,roll_deg,pitch_deg");
 }
 
 void loop() {
@@ -57,13 +59,18 @@ void loop() {
   Gy = (g.gyro.y - Gy_offset) * 180.0 / PI;
   Gz = (g.gyro.z - Gz_offset) * 180.0 / PI;
 
-Serial.print(millis()); Serial.print(",");
+  roll = atan2(Ay, Az) * 180.0 / PI;
+  pitch = atan2(-Ax, sqrt(Ay * Ay + Az * Az)) * 180.0 / PI;
+
+  Serial.print(millis()); Serial.print(",");
   Serial.print(Ax); Serial.print(",");
   Serial.print(Ay); Serial.print(",");
   Serial.print(Az); Serial.print(",");
   Serial.print(Gx); Serial.print(",");
   Serial.print(Gy); Serial.print(",");
-  Serial.println(Gz);
+  Serial.print(Gz); Serial.print(",");
+  Serial.print(roll); Serial.print(",");
+  Serial.println(pitch);
 
   delay(500);
 }
